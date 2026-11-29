@@ -1,0 +1,6 @@
+@Triage.Api_HostAddress = http://localhost:5157
+
+GET {{Triage.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
