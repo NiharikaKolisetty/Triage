@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="Triage.Api/Triage.Api.csproj" />
-  <Project Path="Triage.Core/Triage.Core.csproj" />
-  <Project Path="Triage.Infrastructure/Triage.Infrastructure.csproj" />
-  <Project Path="Triage.Tests/Triage.Tests.csproj" />
+  <Project Path="backend/Triage.Api/Triage.Api.csproj" />
+  <Project Path="backend/Triage.Core/Triage.Core.csproj" />
+  <Project Path="backend/Triage.Infrastructure/Triage.Infrastructure.csproj" />
+  <Project Path="backend/Triage.Tests/Triage.Tests.csproj" />
 </Solution>
