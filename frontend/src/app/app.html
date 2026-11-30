@@ -1,0 +1,18 @@
+<main class="p-6 max-w-2xl mx-auto">
+  <h1 class="text-2xl font-bold mb-4">Weather Forecast</h1>
+
+  @if (loading()) {
+    <p class="text-gray-600">Loading forecast...</p>
+  } @else if (error()) {
+    <p class="text-red-600">{{ error() }}</p>
+  } @else {
+    <ul class="space-y-2">
+      @for (item of forecasts(); track item.date) {
+        <li class="p-3 border rounded flex justify-between">
+          <span>{{ item.date }} — {{ item.summary }}</span>
+          <span class="font-semibold">{{ item.temperatureC }}°C / {{ item.temperatureF }}°F</span>
+        </li>
+      }
+    </ul>
+  }
+</main>
