@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Triage.Application\Triage.Application.csproj" />
+    <ProjectReference Include="..\Triage.Core\Triage.Core.csproj" />
+  </ItemGroup>
+
 </Project>

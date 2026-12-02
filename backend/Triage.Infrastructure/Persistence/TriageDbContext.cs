@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-
+using Triage.Core.Entities;
 namespace Triage.Infrastructure.Persistence;
 
 public class TriageDbContext : DbContext
@@ -10,5 +10,10 @@ public class TriageDbContext : DbContext
     }
 
     // Add DbSet<T> properties once your entities are in Triage.Core:
-    // public DbSet<Ticket> Tickets => Set<Ticket>();
+    public DbSet<User> Users => Set<User>();
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(TriageDbContext).Assembly);
+        base.OnModelCreating(modelBuilder);
+    }
 }
