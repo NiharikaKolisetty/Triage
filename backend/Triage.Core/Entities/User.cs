@@ -10,5 +10,7 @@ namespace Triage.Core.Entities
         public string PasswordHash { get; set; } = string.Empty;
         public UserRole Role { get; set; }
         public int? DepartmentId { get; set; }
+        public string? PasswordResetTokenHash { get; set; }
+        public DateTimeOffset? PasswordResetTokenExpiresAt { get; set; }
     }
 }
