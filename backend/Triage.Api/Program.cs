@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Triage.Application.Interfaces;
 using Triage.Application.Services;
+using Triage.Infrastructure.Email;
 using Triage.Infrastructure.Persistence;
 using Triage.Infrastructure.Repositories;
 
@@ -15,7 +16,10 @@ builder.Services.AddDbContext<TriageDbContext>(options =>
 // Register repositories and services
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
 
+
+builder.Services.Configure<SmtpEmailOptions>(builder.Configuration.GetSection("SmtpEmail"));
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

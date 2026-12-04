@@ -12,6 +12,7 @@ namespace Triage.Application.Services;
 
 public class UserService(
     IUserRepository userRepository,
+    IEmailSender emailSender,
     ILogger<UserService> logger) : IUserService
 {
     private readonly PasswordHasher<User> _passwordHasher = new();
@@ -92,12 +93,20 @@ public class UserService(
         user.PasswordResetTokenExpiresAt = DateTimeOffset.UtcNow.AddMinutes(AuthConstants.PasswordResetTokenExpiryMinutes);
 
         await userRepository.UpdateAsync(user, cancellationToken);
-        logger.LogInformation("Generated password reset token for user {UserId} ({Email})", user.UserId, normalizedEmail);
 
-        // Return ResetToken in local dev for Swagger testing; remove/send via email service in production.
+        // Dispatch the raw token via email rather than returning it in the HTTP response body.
+        await emailSender.SendPasswordResetEmailAsync(
+            user.Email,
+            user.Name,
+            rawToken,
+            AuthConstants.PasswordResetTokenExpiryMinutes,
+            cancellationToken);
+
+        logger.LogInformation("Generated and emailed password reset token for user {UserId} ({Email})", user.UserId, normalizedEmail);
+
         return new ForgotPasswordResponseDto(
             AuthConstants.ErrorMessages.ResetTokenGenerated,
-            rawToken);
+            null);
     }
 
     public async Task<bool> ResetPasswordAsync(ResetPasswordDto dto, CancellationToken cancellationToken)
