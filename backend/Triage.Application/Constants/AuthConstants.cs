@@ -28,16 +28,12 @@ public static class AuthConstants
         public const string InvalidCredentials = "Invalid email or password.";
         public const string InvalidOrExpiredResetToken = "Invalid or expired password reset token.";
         public const string PasswordResetSucceeded = "Password has been reset successfully.";
-        public const string ResetTokenGenerated = "Password reset token generated successfully.";
         public const string PasswordWhitespace = "Password cannot be empty or whitespace.";
         public const string NewPasswordWhitespace = "New password cannot be empty or whitespace.";
         public const string ResetTokenWhitespace = "Reset token cannot be empty or whitespace.";
         public const string SamePasswordNotAllowed = "New password must be different from your current password.";
 
-        public static string DuplicateEmail(string email) =>
-            $"A user with email '{email}' already exists.";
-
-        public static string EmailNotFoundForReset(string email) =>
-            $"Email '{email}' does not exist, so a password reset token will not be generated.";
+        public static string DuplicateEmail(string email) => $"A user with email '{email}' already exists.";
+        public const string ResetRequestAccepted =  "If an account with that email exists, password reset instructions have been sent.";
     }
 }

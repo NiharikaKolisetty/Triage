@@ -1,3 +1,5 @@
+using System.Threading.RateLimiting;
+using Triage.Api.Constants;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -70,6 +72,22 @@ builder.Services.AddAuthorization(options =>
         .Build();
 });
 
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // 10 requests per minute per client IP on the auth endpoints
+    options.AddPolicy(ApiConstants.RateLimitPolicies.AuthStrict, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+});
+
 builder.Services.Configure<SmtpEmailOptions>(builder.Configuration.GetSection("SmtpEmail"));
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -112,6 +130,8 @@ app.UseHttpsRedirection();
 
 // Must come before UseAuthentication, UseAuthorization and MapControllers
 app.UseCors("AllowAngularDev");
+
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();

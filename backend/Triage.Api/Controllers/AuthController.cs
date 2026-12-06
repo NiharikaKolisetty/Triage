@@ -1,6 +1,8 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Triage.Api.Constants;
 using Triage.Application.Constants;
 using Triage.Application.DTOs;
 using Triage.Application.Interfaces;
@@ -15,10 +17,12 @@ public class AuthController(
     ILogger<AuthController> logger) : ControllerBase
 {
     [AllowAnonymous]
+    [EnableRateLimiting(ApiConstants.RateLimitPolicies.AuthStrict)]
     [HttpPost("register")]
     [ProducesResponseType<UserResponseDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<UserResponseDto>> Register(
         [FromBody] RegisterUserDto dto,
         CancellationToken cancellationToken)
@@ -30,20 +34,22 @@ public class AuthController(
         }
         catch (ArgumentException ex)
         {
-            logger.LogWarning(ex, "Invalid input while registering email {Email}", dto.Email);
+            logger.LogWarning("Invalid input while registering: {Reason}", ex.Message);
             return BadRequest(new { message = ex.Message });
         }
         catch (InvalidOperationException ex)
         {
-            logger.LogWarning(ex, "Conflict while registering email {Email}", dto.Email);
+            logger.LogWarning("Registration conflict: email already registered");
             return Conflict(new { message = ex.Message });
         }
     }
 
     [AllowAnonymous]
+    [EnableRateLimiting(ApiConstants.RateLimitPolicies.AuthStrict)]
     [HttpPost("login")]
     [ProducesResponseType<AuthResponseDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<AuthResponseDto>> Login(
         [FromBody] LoginUserDto dto,
         CancellationToken cancellationToken)
@@ -59,9 +65,11 @@ public class AuthController(
     }
 
     [AllowAnonymous]
+    [EnableRateLimiting(ApiConstants.RateLimitPolicies.AuthStrict)]
     [HttpPost("forgot-password")]
     [ProducesResponseType<ForgotPasswordResponseDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<ForgotPasswordResponseDto>> ForgotPassword(
         [FromBody] ForgotPasswordDto dto,
         CancellationToken cancellationToken)
@@ -71,9 +79,11 @@ public class AuthController(
     }
 
     [AllowAnonymous]
+    [EnableRateLimiting(ApiConstants.RateLimitPolicies.AuthStrict)]
     [HttpPost("reset-password")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> ResetPassword(
         [FromBody] ResetPasswordDto dto,
         CancellationToken cancellationToken)
@@ -90,7 +100,7 @@ public class AuthController(
         }
         catch (ArgumentException ex)
         {
-            logger.LogWarning(ex, "Invalid password reset input for email {Email}", dto.Email);
+            logger.LogWarning("Invalid password reset input: {Reason}", ex.Message);
             return BadRequest(new { message = ex.Message });
         }
     }
