@@ -64,6 +64,12 @@ public record ForgotPasswordResponseDto(
     string? ResetToken
 );
 
+public record AuthResponseDto(
+    string AccessToken,
+    DateTimeOffset ExpiresAt,
+    UserResponseDto User
+);
+
 public sealed class NonEmptyMinLengthAttribute(int minLength) : ValidationAttribute
 {
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)

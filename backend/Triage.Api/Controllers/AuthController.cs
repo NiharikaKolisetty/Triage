@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Triage.Application.Constants;
 using Triage.Application.DTOs;
 using Triage.Application.Interfaces;
@@ -9,8 +11,10 @@ namespace Triage.Api.Controllers;
 [Route("api/[controller]")]
 public class AuthController(
     IUserService userService,
+    ITokenService tokenService,
     ILogger<AuthController> logger) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpPost("register")]
     [ProducesResponseType<UserResponseDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -36,10 +40,11 @@ public class AuthController(
         }
     }
 
+    [AllowAnonymous]
     [HttpPost("login")]
-    [ProducesResponseType<UserResponseDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<AuthResponseDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public async Task<ActionResult<UserResponseDto>> Login(
+    public async Task<ActionResult<AuthResponseDto>> Login(
         [FromBody] LoginUserDto dto,
         CancellationToken cancellationToken)
     {
@@ -49,9 +54,11 @@ public class AuthController(
             return Unauthorized(new { message = AuthConstants.ErrorMessages.InvalidCredentials });
         }
 
-        return Ok(result.User);
+        var (token, expiresAt) = tokenService.CreateToken(result.User);
+        return Ok(new AuthResponseDto(token, expiresAt, result.User));
     }
 
+    [AllowAnonymous]
     [HttpPost("forgot-password")]
     [ProducesResponseType<ForgotPasswordResponseDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -63,6 +70,7 @@ public class AuthController(
         return Ok(response);
     }
 
+    [AllowAnonymous]
     [HttpPost("reset-password")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -87,13 +95,22 @@ public class AuthController(
         }
     }
 
+    [Authorize]
     [HttpGet("users/{userId:int}")]
     [ProducesResponseType<UserResponseDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<UserResponseDto>> GetById(
         int userId,
         CancellationToken cancellationToken)
     {
+        var callerId = User.FindFirstValue("sub");
+        if (!User.IsInRole("Admin") && callerId != userId.ToString())
+        {
+            return Forbid();
+        }
+
         var user = await userService.GetByIdAsync(userId, cancellationToken);
         return user is null ? NotFound() : Ok(user);
     }
