@@ -1,0 +1,33 @@
+<div class="auth-page">
+  <div class="auth-card">
+    @if (user(); as current) {
+      <h1 class="auth-title">Hello, {{ current.name }}</h1>
+      <p class="auth-subtitle">You are signed in as {{ current.email }}.</p>
+
+      <dl class="mb-6 space-y-2 text-sm">
+        <div class="flex justify-between">
+          <dt class="text-slate-500">Role</dt>
+          <dd class="font-medium text-slate-900">{{ roleLabels[current.role] }}</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-slate-500">Session expires</dt>
+          <dd class="font-medium text-slate-900">{{ expiresAt() | date: 'medium' }}</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-slate-500">Profile check</dt>
+          <dd class="font-medium text-slate-900">
+            @if (profile()) {
+              Loaded from the API
+            } @else if (profileError()) {
+              <span class="text-red-600">{{ profileError() }}</span>
+            } @else {
+              Loading...
+            }
+          </dd>
+        </div>
+      </dl>
+    }
+
+    <button type="button" class="btn-primary" (click)="logout()">Sign out</button>
+  </div>
+</div>

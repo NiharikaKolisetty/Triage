@@ -1,3 +1,52 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles */
 
 @import 'tailwindcss';
+
+@layer components {
+  .auth-page {
+    @apply flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10;
+  }
+  .auth-card {
+    @apply w-full max-w-md rounded-xl bg-white p-8 shadow-md;
+  }
+  .auth-title {
+    @apply text-2xl font-semibold text-slate-900;
+  }
+  .auth-subtitle {
+    @apply mt-1 mb-6 text-sm text-slate-600;
+  }
+
+  .field {
+    @apply mb-4;
+  }
+  .field-label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+  .field-input {
+    @apply w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200;
+  }
+  .field-input.ng-invalid.ng-touched {
+    @apply border-red-500;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+
+  .btn-primary {
+    @apply w-full cursor-pointer rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .alert-error {
+    @apply mb-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700;
+  }
+  .alert-success {
+    @apply mb-4 rounded-md bg-green-50 px-3 py-2 text-sm text-green-700;
+  }
+  .alert-warning {
+    @apply mb-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800;
+  }
+
+  .link {
+    @apply font-medium text-indigo-600 hover:underline;
+  }
+}

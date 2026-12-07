@@ -1,0 +1,49 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1 class="auth-title">Sign in to Triage</h1>
+    <p class="auth-subtitle">Welcome back. Enter your details to continue.</p>
+
+    @if (sessionExpired) {
+      <p class="alert-warning" role="alert">Your session expired. Please sign in again.</p>
+    }
+    @if (registered) {
+      <p class="alert-success" role="status">Account created. You can sign in now.</p>
+    }
+    @if (passwordReset) {
+      <p class="alert-success" role="status">Password updated. Sign in with your new password.</p>
+    }
+    @if (errorMessage()) {
+      <p class="alert-error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label class="field-label" for="email">Email</label>
+        <input id="email" type="email" class="field-input" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.errors) {
+          <p class="field-error">Enter a valid email address.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="password">Password</label>
+        <input id="password" type="password" class="field-input" formControlName="password" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.errors) {
+          <p class="field-error">Password is required.</p>
+        }
+      </div>
+
+      <div class="mb-4 text-right text-sm">
+        <a class="link" routerLink="/forgot-password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-slate-600">
+      New here? <a class="link" routerLink="/register">Create an account</a>
+    </p>
+  </div>
+</div>

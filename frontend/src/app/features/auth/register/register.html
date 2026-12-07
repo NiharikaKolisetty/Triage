@@ -1,0 +1,52 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-subtitle">It only takes a minute.</p>
+
+    @if (errorMessage()) {
+      <p class="alert-error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label class="field-label" for="name">Name <span class="text-slate-400">(optional)</span></label>
+        <input id="name" type="text" class="field-input" formControlName="name" autocomplete="name" />
+        @if (form.controls.name.touched && form.controls.name.errors) {
+          <p class="field-error">Name must be at least 2 characters when provided.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="email">Email</label>
+        <input id="email" type="email" class="field-input" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.errors) {
+          <p class="field-error">{{ gmailError }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="password">Password</label>
+        <input id="password" type="password" class="field-input" formControlName="password" autocomplete="new-password" />
+        @if (form.controls.password.touched && form.controls.password.errors) {
+          <p class="field-error">{{ passwordError }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" class="field-input" formControlName="confirmPassword" autocomplete="new-password" />
+        @if (form.controls.confirmPassword.touched && form.hasError('fieldsMismatch')) {
+          <p class="field-error">Passwords do not match.</p>
+        }
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Creating account...' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-slate-600">
+      Already have an account? <a class="link" routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>
