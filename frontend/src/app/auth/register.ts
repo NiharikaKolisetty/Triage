@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from './auth.service';
 
 // Same rules as RegisterRequest.cs
@@ -14,7 +15,7 @@ function passwordsMatch(form: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   template: `
     <main class="flex min-h-screen items-center justify-center bg-slate-100 p-4">
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate
@@ -54,6 +55,7 @@ function passwordsMatch(form: AbstractControl): ValidationErrors | null {
 export class Register {
   private auth = inject(AuthService);
   private fb = inject(FormBuilder);
+  private router = inject(Router);
 
   loading = signal(false);
   message = signal('');
@@ -87,12 +89,14 @@ export class Register {
       next: () => {
         this.loading.set(false);
         this.form.reset();
-        this.message.set('Registered successfully.');
+        this.message.set('Registered successfully. Redirecting to login…');
+        setTimeout(() => this.router.navigateByUrl('/login'), 1500);
       },
       error: err => {
         this.loading.set(false);
-        this.message.set(err.status === 409
-          ? 'This email is already registered.'
+        this.message.set(
+          err.status === 409 ? 'This email is already registered.'
+          : err.status === 400 ? 'Please check your details and try again.'
           : 'Registration failed. Check that the API is running, then try again.');
       }
     });
