@@ -154,6 +154,10 @@ public class AuthController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
+    [HttpGet("admin-test")]
+    public IActionResult AdminTest() => Ok("Hello admin");
+
     private ObjectResult ServerError(string message) =>
         StatusCode(StatusCodes.Status500InternalServerError,
             new ApiResponse { Success = false, Message = message });
