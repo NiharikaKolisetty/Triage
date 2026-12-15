@@ -46,6 +46,7 @@ function passwordsMatch(form: AbstractControl): ValidationErrors | null {
       </button>
 
       <p role="status" class="pt-2 text-sm text-slate-700">{{ message() }}</p>
+      <p class="text-sm text-slate-600">Already registered? <a class="font-semibold text-blue-700 underline" routerLink="/login">Log in</a></p>
     </form>
     </main>
   `

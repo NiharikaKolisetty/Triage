@@ -1,7 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from './auth.service';
+
+
 
 @Component({
   selector: 'app-login',
@@ -33,6 +35,7 @@ import { AuthService } from './auth.service';
     </main>
   `
 })
+
 export class Login {
   private auth = inject(AuthService);
   private fb = inject(FormBuilder);
@@ -49,7 +52,7 @@ export class Login {
     const control = this.form.controls[field];
     return control.touched && control.invalid;
   }
-
+private router = inject(Router);
   submit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -60,11 +63,10 @@ export class Login {
     this.message.set('');
 
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: response => {
-        this.loading.set(false);
-        this.form.reset();
-        this.message.set(`Logged in as ${response.email} (${response.role}).`);
-      },
+      next: () => {
+      this.loading.set(false);
+      this.router.navigateByUrl('/home');
+},
       error: err => {
         this.loading.set(false);
         this.message.set(err.status === 401
