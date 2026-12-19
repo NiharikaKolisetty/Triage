@@ -1,19 +1,29 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 
 namespace Triage.Api.Models
 {
+    /// <summary>
+    /// Represents the request model for creating or updating a category.
+    /// </summary>
+    [DataContract]
     public class CategoryRequest
     {
-        [Required(ErrorMessage = "Category code is required.")]
-        [StringLength(20)]
-        [RegularExpression(@"^[A-Za-z0-9_-]+$", ErrorMessage = "Code can contain only letters, numbers, - and _.")]
+        /// <summary>
+        /// Gets or sets the unique code of the category.
+        /// </summary>
+        [DataMember(Name = "categoryCode")]
         public string CategoryCode { get; set; } = null!;
 
-        [Required(ErrorMessage = "Category name is required.")]
-        [StringLength(100)]
+        /// <summary>
+        /// Gets or sets the name of the category.
+        /// </summary>
+        [DataMember(Name = "categoryName")]
         public string CategoryName { get; set; } = null!;
 
-        [Range(1, int.MaxValue, ErrorMessage = "Department is required.")]
+        /// <summary>
+        /// Gets or sets the identifier of the department associated with the category.
+        /// </summary>
+        [DataMember(Name = "departmentId")]
         public int DepartmentId { get; set; }
     }
 }

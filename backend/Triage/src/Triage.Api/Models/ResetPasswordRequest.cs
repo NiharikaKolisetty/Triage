@@ -1,21 +1,29 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 
 namespace Triage.Api.Models
 {
+    /// <summary>
+    /// Represents the request model for resetting a password with a token.
+    /// </summary>
+    [DataContract]
     public class ResetPasswordRequest
     {
-        [Required(ErrorMessage = "Email is required.")]
-        [EmailAddress]
+        /// <summary>
+        /// Gets or sets the email address of the account.
+        /// </summary>
+        [DataMember(Name = "email")]
         public string Email { get; set; } = null!;
 
-        [Required(ErrorMessage = "Reset token is required.")]
+        /// <summary>
+        /// Gets or sets the reset token that was sent to the user.
+        /// </summary>
+        [DataMember(Name = "token")]
         public string Token { get; set; } = null!;
 
-        [Required(ErrorMessage = "New password is required.")]
-        [StringLength(100, MinimumLength = 8,
-            ErrorMessage = "Password must be 8 to 100 characters.")]
-        [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$",
-            ErrorMessage = "Password needs an uppercase letter, a lowercase letter, a number and a special character.")]
+        /// <summary>
+        /// Gets or sets the new password.
+        /// </summary>
+        [DataMember(Name = "newPassword")]
         public string NewPassword { get; set; } = null!;
     }
 }

@@ -1,23 +1,29 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 
 namespace Triage.Api.Models
 {
+    /// <summary>
+    /// Represents the request model for registering a new user.
+    /// </summary>
+    [DataContract]
     public class RegisterRequest
     {
-        [StringLength(100)]
+        /// <summary>
+        /// Gets or sets the optional display name of the user.
+        /// </summary>
+        [DataMember(Name = "name")]
         public string? Name { get; set; }
 
-        [Required(ErrorMessage = "Email is required.")]
-        [StringLength(256)]
-        [RegularExpression(@"^(?i)[a-z0-9._%+-]+@gmail\.com$",
-            ErrorMessage = "Email must be a valid @gmail.com address.")]
+        /// <summary>
+        /// Gets or sets the email address of the user.
+        /// </summary>
+        [DataMember(Name = "email")]
         public string Email { get; set; } = null!;
 
-        [Required(ErrorMessage = "Password is required.")]
-        [StringLength(100, MinimumLength = 8,
-            ErrorMessage = "Password must be at least 8 characters long.")]
-        [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$",
-            ErrorMessage = "Password needs an uppercase letter, a lowercase letter, a number and a special character.")]
+        /// <summary>
+        /// Gets or sets the password of the user.
+        /// </summary>
+        [DataMember(Name = "password")]
         public string Password { get; set; } = null!;
     }
 }

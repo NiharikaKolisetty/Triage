@@ -1,15 +1,23 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 
 namespace Triage.Api.Models
 {
+    /// <summary>
+    /// Represents the request model for user login.
+    /// </summary>
+    [DataContract]
     public class LoginRequest
     {
-        [Required(ErrorMessage = "Email is required.")]
-        [EmailAddress]
+        /// <summary>
+        /// Gets or sets the email address of the user.
+        /// </summary>
+        [DataMember(Name = "email")]
         public string Email { get; set; } = null!;
 
-        [Required(ErrorMessage = "Password is required.")]
-        [StringLength(100)]
+        /// <summary>
+        /// Gets or sets the password of the user.
+        /// </summary>
+        [DataMember(Name = "password")]
         public string Password { get; set; } = null!;
     }
 }

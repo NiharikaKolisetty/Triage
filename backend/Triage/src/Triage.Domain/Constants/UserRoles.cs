@@ -1,8 +1,17 @@
-﻿namespace Triage.Domain.Constants;
-
-public static class UserRoles
+namespace Triage.Domain.Constants
 {
-    public const string Customer = "Customer";
-    public const string Agent = "Agent";
-    public const string Admin = "Admin";
+    /// <summary>
+    /// Role names used for authorization.
+    /// </summary>
+    public static class UserRoles
+    {
+        /// <summary>A customer who raises tickets.</summary>
+        public const string Customer = "Customer";
+
+        /// <summary>An agent who works tickets for a department.</summary>
+        public const string Agent = "Agent";
+
+        /// <summary>An administrator with full access.</summary>
+        public const string Admin = "Admin";
+    }
 }

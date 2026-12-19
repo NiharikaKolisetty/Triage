@@ -12,6 +12,8 @@ namespace Triage.Repository.Data
         public DbSet<User> Users { get; set; } = null!;
         public DbSet<Department> Departments { get; set; } = null!;
 
+        public DbSet<Category> Categories => Set<Category>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -40,6 +42,15 @@ namespace Triage.Repository.Data
                 entity.HasIndex(d => d.DepartmentCode)
                     .IsUnique();
             });
+
+            modelBuilder.Entity<Category>(e =>
+            {
+                e.HasIndex(c => c.CategoryCode).IsUnique();
+                e.HasOne<Department>().WithMany()
+                    .HasForeignKey(c => c.DepartmentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+            modelBuilder.Entity<Department>().HasIndex(d => d.DepartmentCode).IsUnique();
         }
     }
 }
