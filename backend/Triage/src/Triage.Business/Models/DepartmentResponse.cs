@@ -25,5 +25,8 @@ namespace Triage.Business.Models
         /// </summary>
         [DataMember(Name = "departmentName")]
         public string DepartmentName { get; set; } = string.Empty;
+
+        [DataMember(Name = "dateCreated")]
+        public DateTime DateCreated { get; set; }
     }
 }

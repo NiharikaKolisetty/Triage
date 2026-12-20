@@ -31,5 +31,9 @@ namespace Triage.Business.Models
         /// </summary>
         [DataMember(Name = "departmentId")]
         public int DepartmentId { get; set; }
+
+
+        [DataMember(Name = "dateCreated")]
+        public DateTime DateCreated { get; set; }
     }
 }
